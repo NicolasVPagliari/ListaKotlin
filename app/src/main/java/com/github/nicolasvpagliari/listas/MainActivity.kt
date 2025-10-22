@@ -29,6 +29,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.github.nicolasvpagliari.listas.repository.getAllProducts
 import com.github.nicolasvpagliari.listas.repository.getAllPublishers
+import com.github.nicolasvpagliari.listas.repository.getProductBy
+import com.github.nicolasvpagliari.listas.ui.components.CardList
 import com.github.nicolasvpagliari.listas.ui.components.PublisherCard
 import com.github.nicolasvpagliari.listas.ui.components.SearchBar
 import com.github.nicolasvpagliari.listas.ui.theme.ListasTheme
@@ -60,6 +62,19 @@ fun GameScreen(modifier: Modifier = Modifier) {
         Text("Board Games", fontSize = 24.sp, fontWeight = FontWeight.Bold)
 
         Spacer(modifier = Modifier.height(16.dp))
+        
+        LazyRow (
+            contentPadding = PaddingValues(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(16.dp)
+        ) {
+            items(publisherState) { publisher ->
+                PublisherCard(publisher) {
+                    listState = getProductBy(publisher)
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
 
         SearchBar(
             label = "Nome do jogo",
@@ -68,31 +83,23 @@ fun GameScreen(modifier: Modifier = Modifier) {
                 searchTextState = it
             },
             onSearch = {
-
+                listState = getProductBy(searchTextState)
             },
             onClear = {
                 searchTextState = ""
+                listState = getAllProducts()
             }
         )
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        LazyRow (
-            contentPadding = PaddingValues(horizontal = 16.dp),
-            horizontalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            items(publisherState) { gamePublisher ->
-                PublisherCard(gamePublisher) {
-
-                }
-            }
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        LazyColumn (modifier = Modifier.fillMaxWidth().padding(8.dp)) {
+        LazyColumn (modifier = Modifier
+            .fillMaxWidth()
+            .padding(8.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
             items(listState) {
-                product -> Text(product.name)
+                product -> CardList(product)
             }
         }
     }
