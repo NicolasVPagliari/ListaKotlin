@@ -62,7 +62,7 @@ fun GameScreen(modifier: Modifier = Modifier) {
         Text("Board Games", fontSize = 24.sp, fontWeight = FontWeight.Bold)
 
         Spacer(modifier = Modifier.height(16.dp))
-        
+
         LazyRow (
             contentPadding = PaddingValues(horizontal = 16.dp),
             horizontalArrangement = Arrangement.spacedBy(16.dp)
